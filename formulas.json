@@ -1,0 +1,753 @@
+[
+  {
+    "name": "SUM",
+    "category": "加總/統計",
+    "syntax": "SUM(number1, [number2], …)",
+    "desc": "加總多個數值或範圍。",
+    "example": "=SUM(B2:B10)",
+    "notes": "可與IF結合使用 SUM(IF(...))，或改用SUMIFS做條件加總。",
+    "tags": [
+      "加總",
+      "aggregation",
+      "basic"
+    ]
+  },
+  {
+    "name": "SUMIF",
+    "category": "條件加總",
+    "syntax": "SUMIF(range, criteria, [sum_range])",
+    "desc": "符合單一條件時加總。",
+    "example": "=SUMIF(A2:A100, \">=2025-01-01\", C2:C100)",
+    "notes": "日期條件記得使用 \">=\" & DATE(...) 或直接在儲存格放日期後串接。",
+    "tags": [
+      "條件",
+      "日期"
+    ]
+  },
+  {
+    "name": "SUMIFS",
+    "category": "條件加總",
+    "syntax": "SUMIFS(sum_range, criteria_range1, criteria1, [criteria_range2], [criteria2], …)",
+    "desc": "多條件加總。",
+    "example": "=SUMIFS(C:C, A:A, \"北區\", B:B, \">=2025-01-01\")",
+    "notes": "各條件範圍大小必須與sum_range相同。",
+    "tags": [
+      "多條件",
+      "報表"
+    ]
+  },
+  {
+    "name": "AVERAGE",
+    "category": "加總/統計",
+    "syntax": "AVERAGE(number1, [number2], …)",
+    "desc": "平均值。",
+    "example": "=AVERAGE(C2:C51)",
+    "notes": "忽略空白與文字。",
+    "tags": [
+      "平均",
+      "統計"
+    ]
+  },
+  {
+    "name": "AVERAGEIF",
+    "category": "條件統計",
+    "syntax": "AVERAGEIF(range, criteria, [average_range])",
+    "desc": "單一條件的平均值。",
+    "example": "=AVERAGEIF(A:A, \"東區\", C:C)",
+    "notes": "類似SUMIF/COUNTIF。",
+    "tags": [
+      "平均",
+      "條件"
+    ]
+  },
+  {
+    "name": "COUNT",
+    "category": "加總/統計",
+    "syntax": "COUNT(value1, [value2], …)",
+    "desc": "計算數字個數。",
+    "example": "=COUNT(B2:B100)",
+    "notes": "只算數值，不含文字。",
+    "tags": [
+      "計數"
+    ]
+  },
+  {
+    "name": "COUNTA",
+    "category": "加總/統計",
+    "syntax": "COUNTA(value1, [value2], …)",
+    "desc": "計算非空白儲存格個數。",
+    "example": "=COUNTA(A2:A100)",
+    "notes": "包含文字、錯誤、邏輯值。",
+    "tags": [
+      "計數"
+    ]
+  },
+  {
+    "name": "COUNTIF",
+    "category": "條件計數",
+    "syntax": "COUNTIF(range, criteria)",
+    "desc": "符合條件的計數。",
+    "example": "=COUNTIF(B:B, \">\" & $S$12)",
+    "notes": "通配符 * ? 可用於文字比對。",
+    "tags": [
+      "條件",
+      "比對"
+    ]
+  },
+  {
+    "name": "COUNTIFS",
+    "category": "條件計數",
+    "syntax": "COUNTIFS(criteria_range1, criteria1, [criteria_range2], criteria2, …)",
+    "desc": "多條件計數。",
+    "example": "=COUNTIFS(A:A, \"北區\", C:C, \">=1000\")",
+    "notes": "各範圍大小需一致。",
+    "tags": [
+      "多條件",
+      "報表"
+    ]
+  },
+  {
+    "name": "XLOOKUP",
+    "category": "查詢/比對",
+    "syntax": "XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])",
+    "desc": "以精準/模糊比對查找值並回傳相對應結果。",
+    "example": "=XLOOKUP(E2, A:A, C:C, \"找不到\")",
+    "notes": "取代VLOOKUP/HLOOKUP，支援向左查找。",
+    "tags": [
+      "查表",
+      "模糊比對"
+    ]
+  },
+  {
+    "name": "VLOOKUP",
+    "category": "查詢/比對",
+    "syntax": "VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])",
+    "desc": "以前最常用的縱向查表。",
+    "example": "=VLOOKUP(E2, A:C, 3, FALSE)",
+    "notes": "不支援向左查找，建議改用XLOOKUP或INDEX/MATCH。",
+    "tags": [
+      "查表",
+      "舊版"
+    ]
+  },
+  {
+    "name": "HLOOKUP",
+    "category": "查詢/比對",
+    "syntax": "HLOOKUP(lookup_value, table_array, row_index_num, [range_lookup])",
+    "desc": "橫向查表。",
+    "example": "=HLOOKUP(E2, A1:Z3, 3, FALSE)",
+    "notes": "舊函數，建議改XLOOKUP。",
+    "tags": [
+      "查表"
+    ]
+  },
+  {
+    "name": "INDEX",
+    "category": "查詢/比對",
+    "syntax": "INDEX(array, row_num, [column_num])",
+    "desc": "回傳範圍中的第r,c項。",
+    "example": "=INDEX(C2:C100, MATCH(E2, A2:A100, 0))",
+    "notes": "常與MATCH搭配。",
+    "tags": [
+      "查表",
+      "組合"
+    ]
+  },
+  {
+    "name": "MATCH",
+    "category": "查詢/比對",
+    "syntax": "MATCH(lookup_value, lookup_array, [match_type])",
+    "desc": "回傳查找值的位置。",
+    "example": "=MATCH(E2, A2:A100, 0)",
+    "notes": "0為精準比對。",
+    "tags": [
+      "位置",
+      "比對"
+    ]
+  },
+  {
+    "name": "XMATCH",
+    "category": "查詢/比對",
+    "syntax": "XMATCH(lookup_value, lookup_array, [match_mode], [search_mode])",
+    "desc": "MATCH增強版，支援通配符與搜尋方向。",
+    "example": "=XMATCH(\"*總結\", A2:A100, 2)",
+    "notes": "match_mode=2 為通配符。",
+    "tags": [
+      "位置",
+      "強化"
+    ]
+  },
+  {
+    "name": "FILTER",
+    "category": "動態陣列",
+    "syntax": "FILTER(array, include, [if_empty])",
+    "desc": "以條件篩選出子集，結果溢出。",
+    "example": "=FILTER(A2:C100, (B2:B100=\"近30天\")*(C2:C100>0))",
+    "notes": "條件可相乘代表AND。",
+    "tags": [
+      "篩選",
+      "溢出"
+    ]
+  },
+  {
+    "name": "UNIQUE",
+    "category": "動態陣列",
+    "syntax": "UNIQUE(array, [by_col], [exactly_once])",
+    "desc": "取唯一值清單。",
+    "example": "=UNIQUE(A2:A200)",
+    "notes": "exactly_once=TRUE 取只出現一次者。",
+    "tags": [
+      "去重"
+    ]
+  },
+  {
+    "name": "SORT",
+    "category": "動態陣列",
+    "syntax": "SORT(array, [sort_index], [sort_order], [by_col])",
+    "desc": "排序。",
+    "example": "=SORT(A2:C20, 3, -1)",
+    "notes": "sort_order -1 由大到小。",
+    "tags": [
+      "排序"
+    ]
+  },
+  {
+    "name": "SEQUENCE",
+    "category": "動態陣列",
+    "syntax": "SEQUENCE(rows, [columns], [start], [step])",
+    "desc": "產生連號陣列。",
+    "example": "=SEQUENCE(20,1,1,1)",
+    "notes": "可用於自動流水號。",
+    "tags": [
+      "連號",
+      "自動填"
+    ]
+  },
+  {
+    "name": "TAKE",
+    "category": "動態陣列",
+    "syntax": "TAKE(array, [rows], [columns])",
+    "desc": "取前/後幾列或欄。",
+    "example": "=TAKE(SORT(C2:C100,1,-1),10)",
+    "notes": "負數代表從底部/右側取。",
+    "tags": [
+      "擷取"
+    ]
+  },
+  {
+    "name": "DROP",
+    "category": "動態陣列",
+    "syntax": "DROP(array, [rows], [columns])",
+    "desc": "丟棄前/後幾列或欄。",
+    "example": "=DROP(A2:D100,1)",
+    "notes": "常與TAKE搭配。",
+    "tags": [
+      "擷取"
+    ]
+  },
+  {
+    "name": "WRAPROWS",
+    "category": "動態陣列",
+    "syntax": "WRAPROWS(vector, wrap_count, [pad_with])",
+    "desc": "將一維向量依數量換行。",
+    "example": "=WRAPROWS(SEQUENCE(12), 4)",
+    "notes": "pad_with可指定填補值。",
+    "tags": [
+      "重排"
+    ]
+  },
+  {
+    "name": "WRAPCOLS",
+    "category": "動態陣列",
+    "syntax": "WRAPCOLS(vector, wrap_count, [pad_with])",
+    "desc": "將一維向量依數量換列。",
+    "example": "=WRAPCOLS(SEQUENCE(12), 4)",
+    "notes": "",
+    "tags": [
+      "重排"
+    ]
+  },
+  {
+    "name": "CHOOSECOLS",
+    "category": "動態陣列",
+    "syntax": "CHOOSECOLS(array, col_num1, [col_num2], …)",
+    "desc": "選取特定欄。",
+    "example": "=CHOOSECOLS(A2:F100, 1,3,6)",
+    "notes": "",
+    "tags": [
+      "擷取",
+      "欄"
+    ]
+  },
+  {
+    "name": "CHOOSEROWS",
+    "category": "動態陣列",
+    "syntax": "CHOOSEROWS(array, row_num1, [row_num2], …)",
+    "desc": "選取特定列。",
+    "example": "=CHOOSEROWS(A2:F100, 1,5,9)",
+    "notes": "",
+    "tags": [
+      "擷取",
+      "列"
+    ]
+  },
+  {
+    "name": "TEXTSPLIT",
+    "category": "文字",
+    "syntax": "TEXTSPLIT(text, col_delimiter, [row_delimiter], [ignore_empty], [match_mode], [pad_with])",
+    "desc": "依分隔符拆文字。",
+    "example": "=TEXTSPLIT(A2, \", \")",
+    "notes": "支援多分隔符陣列常數。",
+    "tags": [
+      "拆分"
+    ]
+  },
+  {
+    "name": "TEXTBEFORE",
+    "category": "文字",
+    "syntax": "TEXTBEFORE(text, delimiter, [instance_num], [match_mode])",
+    "desc": "取分隔符之前的文字。",
+    "example": "=TEXTBEFORE(A2, \"@\")",
+    "notes": "",
+    "tags": [
+      "截取"
+    ]
+  },
+  {
+    "name": "TEXTAFTER",
+    "category": "文字",
+    "syntax": "TEXTAFTER(text, delimiter, [instance_num], [match_mode])",
+    "desc": "取分隔符之後的文字。",
+    "example": "=TEXTAFTER(A2, \"@\")[1]",
+    "notes": "",
+    "tags": [
+      "截取"
+    ]
+  },
+  {
+    "name": "TEXTJOIN",
+    "category": "文字",
+    "syntax": "TEXTJOIN(delimiter, ignore_empty, text1, [text2], …)",
+    "desc": "以分隔符合併文字。",
+    "example": "=TEXTJOIN(\", \", TRUE, B2:D2)",
+    "notes": "",
+    "tags": [
+      "合併"
+    ]
+  },
+  {
+    "name": "CONCAT",
+    "category": "文字",
+    "syntax": "CONCAT(text1, [text2], …)",
+    "desc": "簡化的文字串接。",
+    "example": "=CONCAT(A2, \"-\", B2)",
+    "notes": "",
+    "tags": [
+      "串接"
+    ]
+  },
+  {
+    "name": "LEFT/RIGHT/MID",
+    "category": "文字",
+    "syntax": "LEFT(text, [num_chars]) / RIGHT(text, [num_chars]) / MID(text, start_num, num_chars)",
+    "desc": "基礎截取字串。",
+    "example": "=LEFT(A2, 3)",
+    "notes": "",
+    "tags": [
+      "字串"
+    ]
+  },
+  {
+    "name": "VALUE",
+    "category": "文字",
+    "syntax": "VALUE(text)",
+    "desc": "將文字轉為數值。",
+    "example": "=VALUE(\"010\")",
+    "notes": "",
+    "tags": [
+      "轉型"
+    ]
+  },
+  {
+    "name": "UPPER/LOWER/PROPER",
+    "category": "文字",
+    "syntax": "UPPER(text) / LOWER(text) / PROPER(text)",
+    "desc": "大小寫轉換。",
+    "example": "=PROPER(\"claire tu\")",
+    "notes": "",
+    "tags": [
+      "大小寫"
+    ]
+  },
+  {
+    "name": "REPLACE/SUBSTITUTE",
+    "category": "文字",
+    "syntax": "REPLACE(old_text, start_num, num_chars, new_text) / SUBSTITUTE(text, old_text, new_text, [instance_num])",
+    "desc": "文字替換。",
+    "example": "=SUBSTITUTE(A2, \"-\", \" \")",
+    "notes": "",
+    "tags": [
+      "替換"
+    ]
+  },
+  {
+    "name": "TRIM/CLEAN",
+    "category": "文字",
+    "syntax": "TRIM(text) / CLEAN(text)",
+    "desc": "移除多餘空白/不可列印字元。",
+    "example": "=TRIM(A2)",
+    "notes": "",
+    "tags": [
+      "清理"
+    ]
+  },
+  {
+    "name": "REGEXMATCH/REGEXEXTRACT/REGEXREPLACE",
+    "category": "文字",
+    "syntax": "REGEXMATCH(text, regex) / REGEXEXTRACT(text, regex) / REGEXREPLACE(text, regex, replacement)",
+    "desc": "正則運算式比對/擷取/替換（Google 試算表）。",
+    "example": "=REGEXEXTRACT(A2, \"\\d+\")",
+    "notes": "Excel 可用LET+LAMBDA或Power Query替代。",
+    "tags": [
+      "正則",
+      "Google"
+    ]
+  },
+  {
+    "name": "DATE",
+    "category": "日期/時間",
+    "syntax": "DATE(year, month, day)",
+    "desc": "建立日期。",
+    "example": "=DATE(2025,9,14)",
+    "notes": "與\">=\" & DATE(...) 串接來下條件。",
+    "tags": [
+      "日期"
+    ]
+  },
+  {
+    "name": "TODAY/NOW",
+    "category": "日期/時間",
+    "syntax": "TODAY() / NOW()",
+    "desc": "今天日期/此刻日期時間。",
+    "example": "=TODAY()",
+    "notes": "會隨重算更新。",
+    "tags": [
+      "日期"
+    ]
+  },
+  {
+    "name": "EDATE/EOMONTH",
+    "category": "日期/時間",
+    "syntax": "EDATE(start_date, months) / EOMONTH(start_date, months)",
+    "desc": "日期加減月數/取月底。",
+    "example": "=EOMONTH(TODAY(), -1)",
+    "notes": "",
+    "tags": [
+      "月份"
+    ]
+  },
+  {
+    "name": "WORKDAY/NETWORKDAYS",
+    "category": "日期/時間",
+    "syntax": "WORKDAY(start_date, days, [holidays]) / NETWORKDAYS(start_date, end_date, [holidays])",
+    "desc": "工作日計算。",
+    "example": "=NETWORKDAYS(A2, B2, $H$2:$H$15)",
+    "notes": "假日清單必須為日期格式。",
+    "tags": [
+      "工作日"
+    ]
+  },
+  {
+    "name": "TEXT",
+    "category": "日期/時間",
+    "syntax": "TEXT(value, format_text)",
+    "desc": "以格式字串呈現數值/日期。",
+    "example": "=TEXT(TODAY(),\"yyyy-mm-dd\")",
+    "notes": "",
+    "tags": [
+      "格式"
+    ]
+  },
+  {
+    "name": "ROUND/ROUNDUP/ROUNDDOWN",
+    "category": "數學",
+    "syntax": "ROUND(number, num_digits) / ROUNDUP(...) / ROUNDDOWN(...)",
+    "desc": "四捨五入/無條件進位/無條件捨去。",
+    "example": "=ROUND(PI(), 3)",
+    "notes": "",
+    "tags": [
+      "小數"
+    ]
+  },
+  {
+    "name": "INT/CEILING/FLOOR",
+    "category": "數學",
+    "syntax": "INT(number) / CEILING(number, significance) / FLOOR(number, significance)",
+    "desc": "取整/倍數進位/倍數捨去。",
+    "example": "=CEILING(248, 8)",
+    "notes": "常用於把值補到某倍數（如補到250）。",
+    "tags": [
+      "倍數",
+      "取整"
+    ]
+  },
+  {
+    "name": "MOD",
+    "category": "數學",
+    "syntax": "MOD(number, divisor)",
+    "desc": "餘數。",
+    "example": "=MOD(31, 8)",
+    "notes": "判斷週期、交錯列等。",
+    "tags": [
+      "餘數",
+      "週期"
+    ]
+  },
+  {
+    "name": "RAND/RANDBETWEEN",
+    "category": "數學",
+    "syntax": "RAND() / RANDBETWEEN(bottom, top)",
+    "desc": "亂數。",
+    "example": "=RANDBETWEEN(1,100)",
+    "notes": "",
+    "tags": [
+      "隨機"
+    ]
+  },
+  {
+    "name": "ABS/SIGN",
+    "category": "數學",
+    "syntax": "ABS(number) / SIGN(number)",
+    "desc": "絕對值/號誌。",
+    "example": "=SIGN(B2-C2)",
+    "notes": "",
+    "tags": [
+      "符號"
+    ]
+  },
+  {
+    "name": "MMULT/TRANSPOSE",
+    "category": "陣列",
+    "syntax": "MMULT(array1, array2) / TRANSPOSE(array)",
+    "desc": "矩陣乘法/轉置。",
+    "example": "=MMULT(A2:B3, D2:E3)",
+    "notes": "需相容維度。",
+    "tags": [
+      "矩陣"
+    ]
+  },
+  {
+    "name": "IF",
+    "category": "邏輯",
+    "syntax": "IF(logical_test, value_if_true, value_if_false)",
+    "desc": "條件判斷。",
+    "example": "=IF(T3>$S$12, COUNTIF($T$3:T3, \">\"&$S$12), \"\")",
+    "notes": "巢狀IF可改SWITCH/IFS。",
+    "tags": [
+      "條件",
+      "基礎"
+    ]
+  },
+  {
+    "name": "IFS",
+    "category": "邏輯",
+    "syntax": "IFS(logical_test1, value_if_true1, [logical_test2, value_if_true2], …)",
+    "desc": "多分支條件。",
+    "example": "=IFS(A2>90,\"A\", A2>80,\"B\", TRUE, \"其他\")",
+    "notes": "",
+    "tags": [
+      "多條件"
+    ]
+  },
+  {
+    "name": "SWITCH",
+    "category": "邏輯",
+    "syntax": "SWITCH(expression, value1, result1, [value2, result2], …, [default])",
+    "desc": "依比對值回傳對應結果。",
+    "example": "=SWITCH(A2,\"M1\",\"帽\",\"M2\",\"船\",\"其他\")",
+    "notes": "",
+    "tags": [
+      "對照"
+    ]
+  },
+  {
+    "name": "AND/OR/NOT",
+    "category": "邏輯",
+    "syntax": "AND(logical1, [logical2], …) / OR(...) / NOT(logical)",
+    "desc": "邏輯運算。",
+    "example": "=AND(B2>0, C2<100)",
+    "notes": "",
+    "tags": [
+      "邏輯"
+    ]
+  },
+  {
+    "name": "OFFSET",
+    "category": "參照",
+    "syntax": "OFFSET(reference, rows, cols, [height], [width])",
+    "desc": "偏移參照。",
+    "example": "=SUM(OFFSET(B2,0,0,5,1))",
+    "notes": "易造成易揮發性，可用INDEX代替。",
+    "tags": [
+      "參照"
+    ]
+  },
+  {
+    "name": "INDIRECT",
+    "category": "參照",
+    "syntax": "INDIRECT(ref_text, [a1])",
+    "desc": "將文字轉為參照。",
+    "example": "=SUM(INDIRECT(\"C\"&E2&\":C\"&F2))",
+    "notes": "會破壞參照追蹤，慎用。",
+    "tags": [
+      "參照",
+      "動態"
+    ]
+  },
+  {
+    "name": "ADDRESS/ROW/COLUMN",
+    "category": "參照",
+    "syntax": "ADDRESS(row_num, column_num) / ROW([reference]) / COLUMN([reference])",
+    "desc": "位址與列欄資訊。",
+    "example": "=ADDRESS(ROW(A2), COLUMN(A2))",
+    "notes": "",
+    "tags": [
+      "位址"
+    ]
+  },
+  {
+    "name": "LET",
+    "category": "高階",
+    "syntax": "LET(name1, value1, calculation_or_name2, …)",
+    "desc": "為公式建立本地變數，提昇可讀性與性能。",
+    "example": "=LET(t,A2:A100,f, FILTER(t,t<>\"\"), AVERAGE(f))",
+    "notes": "",
+    "tags": [
+      "變數",
+      "最佳化"
+    ]
+  },
+  {
+    "name": "LAMBDA",
+    "category": "高階",
+    "syntax": "LAMBDA(parameter1, [parameter2], …, calculation)",
+    "desc": "自訂函數（需在名稱管理員中命名）。",
+    "example": "=LAMBDA(x, x^2)(5)",
+    "notes": "可搭配MAP/REDUCE/SCAN。",
+    "tags": [
+      "自訂函數"
+    ]
+  },
+  {
+    "name": "MAP/BYROW/BYCOL",
+    "category": "高階",
+    "syntax": "MAP(array1, [array2], lambda) / BYROW(array, lambda) / BYCOL(array, lambda)",
+    "desc": "對陣列逐項套用lambda。",
+    "example": "=BYROW(A2:D10, LAMBDA(r, SUM(r)))",
+    "notes": "",
+    "tags": [
+      "逐列",
+      "逐欄"
+    ]
+  },
+  {
+    "name": "REDUCE/SCAN",
+    "category": "高階",
+    "syntax": "REDUCE([initial_value], array, lambda) / SCAN([initial_value], array, lambda)",
+    "desc": "歸納/掃描。",
+    "example": "=SCAN(0, B2:B10, LAMBDA(a,v, a+v))",
+    "notes": "",
+    "tags": [
+      "累計"
+    ]
+  },
+  {
+    "name": "PMT",
+    "category": "財務",
+    "syntax": "PMT(rate, nper, pv, [fv], [type])",
+    "desc": "貸款每期付款額。",
+    "example": "=PMT(0.02/12, 36, -50000)",
+    "notes": "",
+    "tags": [
+      "貸款"
+    ]
+  },
+  {
+    "name": "NPV/XNPV",
+    "category": "財務",
+    "syntax": "NPV(rate, value1, [value2], …) / XNPV(rate, values, dates)",
+    "desc": "淨現值（定期/不定期）。",
+    "example": "=XNPV(0.08, C2:C10, B2:B10)",
+    "notes": "",
+    "tags": [
+      "現金流"
+    ]
+  },
+  {
+    "name": "IRR/XIRR",
+    "category": "財務",
+    "syntax": "IRR(values, [guess]) / XIRR(values, dates, [guess])",
+    "desc": "內部報酬率。",
+    "example": "=XIRR(C2:C10, B2:B10)",
+    "notes": "",
+    "tags": [
+      "投資"
+    ]
+  },
+  {
+    "name": "IFERROR/IFNA",
+    "category": "錯誤處理",
+    "syntax": "IFERROR(value, value_if_error) / IFNA(value, value_if_na)",
+    "desc": "錯誤回傳替代值。",
+    "example": "=IFERROR(1/0, \"錯誤\")",
+    "notes": "",
+    "tags": [
+      "錯誤"
+    ]
+  },
+  {
+    "name": "ERROR.TYPE",
+    "category": "錯誤處理",
+    "syntax": "ERROR.TYPE(error_val)",
+    "desc": "回傳錯誤類型編號。",
+    "example": "=ERROR.TYPE(#N/A)",
+    "notes": "",
+    "tags": [
+      "錯誤"
+    ]
+  },
+  {
+    "name": "GETPIVOTDATA",
+    "category": "樞紐分析",
+    "syntax": "GETPIVOTDATA(data_field, pivot_table, [field1, item1], …)",
+    "desc": "從樞紐分析表精準取值。",
+    "example": "=GETPIVOTDATA(\"銷售額\", $A$3, \"地區\", \"北區\")",
+    "notes": "",
+    "tags": [
+      "Pivot"
+    ]
+  },
+  {
+    "name": "SUBTOTAL",
+    "category": "彙總",
+    "syntax": "SUBTOTAL(function_num, ref1, [ref2], …)",
+    "desc": "彙總函數（可忽略篩選隱藏列）。",
+    "example": "=SUBTOTAL(109, C2:C100)",
+    "notes": "109代表SUM且忽略隱藏列。",
+    "tags": [
+      "篩選",
+      "忽略隱藏"
+    ]
+  },
+  {
+    "name": "AGGREGATE",
+    "category": "彙總",
+    "syntax": "AGGREGATE(function_num, options, array, [k])",
+    "desc": "進階彙總，可選擇忽略錯誤/隱藏列等。",
+    "example": "=AGGREGATE(14,6, C2:C100)",
+    "notes": "14為LARGE。",
+    "tags": [
+      "進階彙總"
+    ]
+  }
+]

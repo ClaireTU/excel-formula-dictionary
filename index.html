@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Excel 公式字典</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#043261"/>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    :root { --bg:#0b2a4a; --fg:#e9eef5; --muted:#a9b8cc; --card:#123a66; --accent:#6fcf97; }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial}
+    header{position:sticky;top:0;background:linear-gradient(#0b2a4a, #0b2a4aee 60%, transparent);padding:16px 12px 10px}
+    .title{font-weight:700;font-size:20px;letter-spacing:0.5px}
+    .searchbar{margin-top:8px;display:flex;gap:8px}
+    .searchbar input{flex:1;padding:12px;border-radius:12px;border:0;background:#0f3a6b;color:var(--fg);outline:none}
+    .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+    .tag{padding:6px 10px;background:#0f3a6b;border-radius:999px;font-size:12px;color:var(--muted);cursor:pointer;border:1px solid #17497f}
+    .container{padding:12px;display:grid;grid-template-columns:1fr;gap:10px}
+    .card{background:var(--card);border-radius:14px;padding:14px;border:1px solid #17497f}
+    .name{display:flex;align-items:center;justify-content:space-between}
+    .name h3{margin:0;font-size:18px}
+    .cat{font-size:12px;color:var(--muted)}
+    .syntax{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0f3055;padding:8px;border-radius:8px;margin:8px 0}
+    .desc{color:#d4deea;font-size:14px}
+    .example{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0f2a4a;padding:8px;border-radius:8px;margin-top:8px;display:flex;justify-content:space-between;gap:8px}
+    button.copy{border:0;border-radius:8px;padding:6px 10px;background:#1b4b80;color:#fff;cursor:pointer}
+    .footer{color:var(--muted);font-size:12px;text-align:center;padding:40px 0}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+<header>
+  <div class="title">Excel 公式字典（離線）</div>
+  <div class="searchbar">
+    <input id="q" type="search" placeholder="搜尋公式、關鍵字、分類（例如：查詢、條件、日期、正則…）" autocomplete="off">
+  </div>
+  <div class="tags" id="quickTags"></div>
+</header>
+<main class="container" id="list"></main>
+<div class="footer">首次開啟時會快取離線資源。加入主畫面可像 App 一樣使用。</div>
+<script src="app.js"></script>
+</body>
+</html>

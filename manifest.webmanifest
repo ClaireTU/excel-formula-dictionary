@@ -1,0 +1,22 @@
+{
+  "name": "Excel 公式字典",
+  "short_name": "Excel字典",
+  "description": "離線可用的 Excel 公式與範例速查。",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#043261",
+  "theme_color": "#043261"
+}
